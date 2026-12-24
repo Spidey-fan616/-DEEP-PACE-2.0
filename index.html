@@ -8,9 +8,7 @@
 <title>DEEP PACE 2.0</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -18,48 +16,58 @@ body {
   background: #101827;
   color: white;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 header {
+  padding: 17px;
   background: #172338;
-  padding: 18px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   border-bottom: 1px solid #34445e;
 }
 
-header h2 {
-  margin: 0;
-  color: #69c5ff;
-}
+header h2 { margin: 0; color: #69c5ff; }
 
 button {
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 15px;
   color: white;
   font-size: 15px;
   cursor: pointer;
 }
 
-#newChat {
-  background: #34445e;
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
+
+#newChat { background: #34445e; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: #172338;
+  flex-wrap: wrap;
+}
+
+nav button { background: #34445e; }
+nav button.active { background: #287bc0; }
 
 main {
   width: 100%;
   max-width: 850px;
-  margin: auto;
   padding: 18px;
-  flex: 1;
+  margin: auto;
 }
 
 #welcome {
   text-align: center;
-  margin: 45px 0 30px;
+  margin: 40px 0;
 }
 
 #welcome h1 {
@@ -67,15 +75,39 @@ main {
   font-size: 34px;
 }
 
-#welcome p {
-  color: #aabbd0;
+#welcome p { color: #aabbd0; }
+
+.panel {
+  background: #172338;
+  border: 1px solid #34445e;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
 }
+
+.panel h2 { margin-top: 0; }
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 13px;
+  background: #0d1727;
+  color: white;
+  border: 1px solid #435675;
+  border-radius: 9px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.primary { background: #287bc0; }
+.secondary { background: #34445e; }
+.danger { background: #d64b5b; }
 
 #chat {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-bottom: 20px;
+  gap: 13px;
+  margin-bottom: 18px;
 }
 
 .message {
@@ -97,91 +129,66 @@ main {
   align-self: flex-start;
 }
 
-#status {
-  color: #9eb6cf;
-  font-size: 13px;
-  min-height: 25px;
-  padding: 5px;
-}
-
 .input-area {
   display: flex;
+  gap: 7px;
   align-items: center;
-  gap: 8px;
-  padding: 12px;
-  background: #172338;
-  border: 1px solid #40516c;
-  border-radius: 14px;
-  position: sticky;
-  bottom: 0;
 }
 
-textarea {
+.input-area textarea {
   flex: 1;
   min-width: 0;
+  min-height: 50px;
   height: 50px;
-  resize: none;
-  padding: 14px;
-  border-radius: 9px;
-  border: 1px solid #435675;
-  background: #0d1727;
-  color: white;
-  font-size: 16px;
 }
 
 #micButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
+  background: #d64b5b;
+  width: 50px;
   height: 50px;
   flex-shrink: 0;
-  background: #e04b5a;
-  font-size: 25px;
+  font-size: 22px;
 }
 
-#micButton.listening {
-  background: #a51f35;
-}
+#micButton.listening { background: #9d1e35; }
 
 #sendButton {
-  height: 50px;
-  flex-shrink: 0;
   background: #287bc0;
+  height: 50px;
 }
 
-#status {
+#imageResult {
+  display: none;
+  margin-top: 18px;
+}
+
+#generatedImage {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #435675;
+}
+
+#imageStatus, #status {
+  color: #aabbd0;
+  font-size: 14px;
+  margin: 12px 0;
   overflow-wrap: anywhere;
 }
 
 footer {
   text-align: center;
+  padding: 20px;
   color: #8192a9;
-  padding: 15px;
   font-size: 12px;
 }
 
-@media(max-width: 430px) {
-  main {
-    padding: 10px;
-  }
-
-  .input-area {
-    gap: 5px;
-    padding: 7px;
-  }
-
-  #micButton {
-    width: 46px;
-  }
-
-  #sendButton {
-    padding: 10px;
-  }
-
-  header h2 {
-    font-size: 17px;
-  }
+@media(max-width: 480px) {
+  main { padding: 12px; }
+  header h2 { font-size: 17px; }
+  .input-area { gap: 5px; }
+  #micButton { width: 44px; }
+  #sendButton { padding: 10px; }
 }
 </style>
 </head>
@@ -193,44 +200,79 @@ footer {
   <button id="newChat">＋ New Chat</button>
 </header>
 
+<nav>
+  <button id="chatTab" class="active">💬 AI Chat</button>
+  <button id="imageTab">🎨 AI Image Generator</button>
+</nav>
+
 <main>
 
 <section id="welcome">
   <h1>DEEP PACE 2.0</h1>
   <p>Think Deeper. Move Faster.</p>
-  <p>Your personal AI assistant.</p>
+  <p>Your AI assistant for learning, coding and creativity.</p>
 </section>
 
-<section id="chat" aria-live="polite"></section>
+<section id="chatPanel">
 
-<div id="status">Ready.</div>
+  <div id="chat" aria-live="polite"></div>
 
-<div class="input-area">
+  <div id="status">Ready.</div>
+
+  <div class="input-area">
+    <textarea
+      id="messageInput"
+      placeholder="Ask DEEP PACE anything..."
+      aria-label="Your message"
+    ></textarea>
+
+    <button id="micButton" type="button" title="Voice to text">🎤</button>
+
+    <button id="sendButton" type="button">Send</button>
+  </div>
+
+</section>
+
+<section id="imagePanel" class="panel" hidden>
+
+  <h2>🎨 AI Image Generator</h2>
+
+  <p>Describe the image you want DEEP PACE to create.</p>
 
   <textarea
-    id="messageInput"
-    placeholder="Ask DEEP PACE anything..."
-    aria-label="Message"
+    id="imagePrompt"
+    maxlength="2048"
+    placeholder="Example: A futuristic city on Mars, cinematic lighting, highly detailed..."
   ></textarea>
 
-  <button
-    id="micButton"
-    type="button"
-    aria-label="Voice input"
-    title="Voice to text"
-  >🎤</button>
+  <br><br>
 
-  <button
-    id="sendButton"
-    type="button"
-  >Send</button>
+  <button id="generateButton" class="primary">
+    ✨ Generate Image
+  </button>
 
-</div>
+  <div id="imageStatus" role="status">
+    Ready to create.
+  </div>
+
+  <div id="imageResult">
+    <img id="generatedImage" alt="AI generated image">
+
+    <br><br>
+
+    <a id="downloadLink" download="deep-pace-generated-image.jpg">
+      <button class="secondary" type="button">
+        ⬇ Download Image
+      </button>
+    </a>
+  </div>
+
+</section>
 
 </main>
 
 <footer>
-DEEP PACE 2.0 | Think Deeper. Move Faster.
+  DEEP PACE 2.0 · Think Deeper. Move Faster.
 </footer>
 
 <script>
@@ -240,27 +282,49 @@ const sendButton = document.getElementById("sendButton");
 const micButton = document.getElementById("micButton");
 const newChatButton = document.getElementById("newChat");
 const statusBox = document.getElementById("status");
-const welcome = document.getElementById("welcome");
+
+const chatPanel = document.getElementById("chatPanel");
+const imagePanel = document.getElementById("imagePanel");
+const chatTab = document.getElementById("chatTab");
+const imageTab = document.getElementById("imageTab");
+
+const imagePrompt = document.getElementById("imagePrompt");
+const generateButton = document.getElementById("generateButton");
+const imageStatus = document.getElementById("imageStatus");
+const imageResult = document.getElementById("imageResult");
+const generatedImage = document.getElementById("generatedImage");
+const downloadLink = document.getElementById("downloadLink");
 
 let messages = [];
 let recognition = null;
 let listening = false;
 let sending = false;
+let generating = false;
+let imageObjectUrl = null;
 
-function setStatus(text) {
-  statusBox.textContent = text;
+// Switch between chat and image generator
+function showPanel(panel) {
+  const showChat = panel === "chat";
+
+  chatPanel.hidden = !showChat;
+  imagePanel.hidden = showChat;
+
+  chatTab.classList.toggle("active", showChat);
+  imageTab.classList.toggle("active", !showChat);
 }
+
+chatTab.addEventListener("click", () => showPanel("chat"));
+imageTab.addEventListener("click", () => showPanel("image"));
 
 function addMessage(role, content) {
   const div = document.createElement("div");
   div.className = "message " + role;
   div.textContent = content;
   chat.appendChild(div);
-  welcome.style.display = "none";
   div.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// Voice recognition
+// Voice input
 const SpeechRecognition =
   window.SpeechRecognition ||
   window.webkitSpeechRecognition;
@@ -275,7 +339,7 @@ if (SpeechRecognition) {
     listening = true;
     micButton.classList.add("listening");
     micButton.textContent = "⏹";
-    setStatus("Listening... Speak now.");
+    statusBox.textContent = "Listening...";
   };
 
   recognition.onresult = (event) => {
@@ -289,16 +353,16 @@ if (SpeechRecognition) {
   };
 
   recognition.onerror = (event) => {
-    setStatus("Microphone error: " + event.error);
+    statusBox.textContent = "Voice error: " + event.error;
   };
 
   recognition.onend = () => {
     listening = false;
     micButton.classList.remove("listening");
     micButton.textContent = "🎤";
-    setStatus(input.value.trim()
+    statusBox.textContent = input.value.trim()
       ? "Speech converted. Press Send."
-      : "Voice input stopped.");
+      : "Voice input stopped.";
   };
 
   micButton.addEventListener("click", () => {
@@ -308,15 +372,15 @@ if (SpeechRecognition) {
       try {
         recognition.start();
       } catch (error) {
-        setStatus("Please wait and try again.");
+        statusBox.textContent = "Please wait and try again.";
       }
     }
   });
 
 } else {
-  setStatus("Microphone button is visible, but this browser does not support speech recognition.");
   micButton.addEventListener("click", () => {
-    setStatus("Speech recognition is unavailable in this browser. Try browser dictation instead.");
+    statusBox.textContent =
+      "Speech recognition is not supported by this browser.";
   });
 }
 
@@ -335,7 +399,7 @@ async function sendMessage() {
   messages.push({ role: "user", content: text });
   input.value = "";
 
-  setStatus("DEEP PACE is thinking...");
+  statusBox.textContent = "DEEP PACE is thinking...";
 
   try {
     const response = await fetch("/api/chat", {
@@ -358,12 +422,12 @@ async function sendMessage() {
     messages.push({ role: "assistant", content: data.reply });
     messages = messages.slice(-10);
 
-    setStatus("Ready.");
+    statusBox.textContent = "Ready.";
 
   } catch (error) {
     messages.pop();
-    addMessage("assistant", "Sorry, something went wrong. Please try again.");
-    setStatus(error.message);
+    addMessage("assistant", "Sorry, something went wrong.");
+    statusBox.textContent = error.message;
 
   } finally {
     sending = false;
@@ -380,6 +444,69 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
+// AI image generation
+generateButton.addEventListener("click", async () => {
+  const prompt = imagePrompt.value.trim();
+
+  if (!prompt) {
+    imageStatus.textContent = "Please describe the image first.";
+    return;
+  }
+
+  if (generating) return;
+
+  generating = true;
+  generateButton.disabled = true;
+  generateButton.textContent = "Generating...";
+  imageStatus.textContent = "Creating your image. Please wait...";
+  imageResult.style.display = "none";
+
+  try {
+    const response = await fetch("/api/generate-image", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Image generation failed.");
+    }
+
+    if (
+      !data.success ||
+      typeof data.image !== "string" ||
+      !data.image.startsWith("data:image/")
+    ) {
+      throw new Error("The server returned an invalid image.");
+    }
+
+    if (imageObjectUrl) {
+      URL.revokeObjectURL(imageObjectUrl);
+      imageObjectUrl = null;
+    }
+
+    generatedImage.src = data.image;
+
+    const blob = await (await fetch(data.image)).blob();
+    imageObjectUrl = URL.createObjectURL(blob);
+    downloadLink.href = imageObjectUrl;
+
+    imageResult.style.display = "block";
+    imageStatus.textContent = "Your image is ready!";
+
+  } catch (error) {
+    imageStatus.textContent = error.message;
+  } finally {
+    generating = false;
+    generateButton.disabled = false;
+    generateButton.textContent = "✨ Generate Image";
+  }
+});
+
 // New chat
 newChatButton.addEventListener("click", () => {
   if (listening && recognition) recognition.stop();
@@ -387,11 +514,15 @@ newChatButton.addEventListener("click", () => {
   messages = [];
   chat.innerHTML = "";
   input.value = "";
-  welcome.style.display = "block";
-  setStatus("New conversation started.");
+  statusBox.textContent = "New conversation started.";
+  showPanel("chat");
+});
+
+// Clean up temporary image URL when leaving the page
+window.addEventListener("beforeunload", () => {
+  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
 });
 </script>
 
 </body>
 </html>
-
