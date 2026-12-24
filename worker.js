@@ -9,16 +9,82 @@ export default {
         headers: { "Cache-Control": "no-store" }
       });
 
-    // Health check
     if (url.pathname === "/api/health") {
       return json({
         name: "DEEP PACE 2.0",
         status: "online",
-        aiConfigured: Boolean(env.AI)
+        aiConfigured: Boolean(env.AI),
+        codingStudio: true
       });
     }
 
-    // AI IMAGE GENERATION
+    if (request.method === "POST" && url.pathname === "/api/code") {
+      try {
+        if (!env.AI) {
+          return json({ error: "AI is not configured." }, 503);
+        }
+
+        const body = await request.json();
+        const { mode, prompt, language, targetLanguage, code } = body;
+
+        const modes = {
+          generate: "Generate working, well-formatted code for the user's request.",
+          explain: "Explain the supplied code step by step in simple language.",
+          debug: "Find errors in the supplied code, explain them and provide corrected code.",
+          convert: "Convert the supplied code into the requested target programming language.",
+          learn: "Teach the requested programming topic with a beginner-friendly lesson, examples and a short practice exercise."
+        };
+
+        if (!modes[mode]) {
+          return json({ error: "Invalid coding tool." }, 400);
+        }
+
+        const input = [
+          "Tool: " + mode,
+          "Programming language: " + (language || "Not specified"),
+          "Target language: " + (targetLanguage || "Not specified"),
+          "User request: " + (prompt || "No extra instructions"),
+          "Code:\n" + (code || "No code supplied")
+        ].join("\n\n");
+
+        if (input.length > 12000) {
+          return json({ error: "Please keep your request and code shorter." }, 400);
+        }
+
+        const result = await env.AI.run(
+          "@cf/meta/llama-3.1-8b-instruct-fast",
+          {
+            messages: [
+              {
+                role: "system",
+                content:
+                  "You are DEEP PACE 2.0 Coding Studio, an expert programming tutor and coding assistant. " +
+                  modes[mode] +
+                  " Use simple explanations, correct code, clear headings and code blocks. " +
+                  "Never claim code was tested or executed unless it actually was. " +
+                  "If the request is unclear, explain your assumptions."
+              },
+              { role: "user", content: input }
+            ]
+          }
+        );
+
+        if (!result || typeof result.response !== "string") {
+          return json({ error: "The AI returned an empty response." }, 502);
+        }
+
+        return json({
+          success: true,
+          mode,
+          result: result.response
+        });
+
+      } catch (error) {
+        console.error("CODING STUDIO ERROR:", error);
+        return json({ error: "Coding Studio request failed. Please try again." }, 500);
+      }
+    }
+
     if (
       url.pathname === "/api/generate-image" &&
       request.method === "POST"
@@ -33,15 +99,10 @@ export default {
 
         if (
           typeof prompt !== "string" ||
-          prompt.trim().length === 0
+          prompt.trim().length === 0 ||
+          prompt.length > 2048
         ) {
-          return json({ error: "Please describe the image." }, 400);
-        }
-
-        if (prompt.length > 2048) {
-          return json({
-            error: "Your description is too long. Keep it under 2048 characters."
-          }, 400);
+          return json({ error: "Enter a valid image description under 2048 characters." }, 400);
         }
 
         const result = await env.AI.run(
@@ -53,27 +114,20 @@ export default {
         );
 
         if (!result || typeof result.image !== "string") {
-          return json({
-            error: "The image model returned no image."
-          }, 502);
+          return json({ error: "The image model returned no image." }, 502);
         }
 
         return json({
-          name: "DEEP PACE 2.0",
           success: true,
           image: "data:image/jpeg;base64," + result.image
         });
 
       } catch (error) {
         console.error("IMAGE GENERATION ERROR:", error);
-
-        return json({
-          error: "Image generation failed. Please try again."
-        }, 500);
+        return json({ error: "Image generation failed." }, 500);
       }
     }
 
-    // AI TEXT CHAT
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
         if (!env.AI) {
@@ -98,9 +152,7 @@ export default {
           !messages.length ||
           messages[messages.length - 1].role !== "user"
         ) {
-          return json({
-            error: "Please send a valid message."
-          }, 400);
+          return json({ error: "Please send a valid message." }, 400);
         }
 
         const result = await env.AI.run(
@@ -109,23 +161,11 @@ export default {
             messages: [
               {
                 role: "system",
-                content: `
-You are DEEP PACE 2.0.
-
-Tagline: Think Deeper. Move Faster.
-
-You are a helpful AI assistant specializing in:
-- General knowledge
-- Education
-- Mathematics and science
-- Coding
-- Writing and creativity
-
-Explain difficult topics step by step.
-Use simple language when appropriate.
-Be honest when uncertain.
-Never invent facts or sources.
-`
+                content:
+                  "You are DEEP PACE 2.0. Think Deeper. Move Faster. " +
+                  "Help with education, mathematics, science, coding, writing and general knowledge. " +
+                  "Explain difficult topics step by step. Use simple language when appropriate. " +
+                  "Be honest when uncertain. Never invent facts or sources."
               },
               ...messages
             ]
@@ -143,10 +183,7 @@ Never invent facts or sources.
 
       } catch (error) {
         console.error("AI ERROR:", error);
-
-        return json({
-          error: "AI request failed."
-        }, 500);
+        return json({ error: "AI request failed." }, 500);
       }
     }
 
@@ -157,3 +194,4 @@ Never invent facts or sources.
     return env.ASSETS.fetch(request);
   }
 };
+
