@@ -4,16 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101525">
+  <meta name="theme-color" content="#101827">
+
   <title>DEEP PACE 2.0</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #101525;
+      background: #101827;
       color: white;
       min-height: 100vh;
       display: flex;
@@ -21,223 +24,412 @@
     }
 
     header {
-      padding: 18px 22px;
-      border-bottom: 1px solid #29334a;
+      padding: 18px;
+      background: #172338;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #30415b;
     }
 
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      letter-spacing: 1px;
+    header h2 {
+      margin: 0;
+      color: #69c5ff;
     }
 
-    .version {
-      color: #55d6be;
-      font-size: 12px;
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      color: white;
+      background: #287bc0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #newChat {
+      background: #34445e;
     }
 
     main {
       width: 100%;
       max-width: 850px;
       margin: auto;
-      padding: 25px 18px;
+      padding: 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .welcome {
+    #welcome {
       text-align: center;
-      margin: auto 0 35px;
+      margin: 45px 0 25px;
     }
 
-    .welcome h1 {
-      font-size: 36px;
-      margin-bottom: 10px;
+    #welcome h1 {
+      color: #69c5ff;
+      font-size: 34px;
     }
 
-    .welcome p {
-      color: #aab5cc;
+    #welcome p {
+      color: #aabbd0;
     }
 
     #chat {
-      flex: 1;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       padding-bottom: 20px;
     }
 
     .message {
-      padding: 14px 17px;
-      margin: 12px 0;
-      border-radius: 14px;
+      padding: 14px;
+      border-radius: 13px;
+      max-width: 90%;
       line-height: 1.6;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .user {
-      background: #263b62;
-      margin-left: 35px;
+      background: #245d91;
+      align-self: flex-end;
     }
 
     .assistant {
-      background: #202b40;
-      margin-right: 35px;
+      background: #24334a;
+      align-self: flex-start;
     }
 
-    .composer {
+    #status {
+      min-height: 24px;
+      color: #9eb6cf;
+      font-size: 13px;
+      padding: 8px 2px;
+    }
+
+    .input-area {
       display: flex;
-      gap: 10px;
-      background: #202b40;
-      padding: 10px;
-      border-radius: 15px;
+      gap: 8px;
+      padding: 12px;
+      background: #172338;
+      border: 1px solid #30415b;
+      border-radius: 14px;
+      position: sticky;
+      bottom: 0;
     }
 
     textarea {
       flex: 1;
-      background: transparent;
-      border: none;
-      color: white;
       resize: none;
-      outline: none;
+      min-width: 0;
+      height: 48px;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #435675;
+      background: #0d1727;
+      color: white;
       font-size: 16px;
-      min-height: 45px;
-      padding: 12px;
+      outline: none;
     }
 
-    button {
-      background: #55d6be;
-      color: #101525;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-weight: bold;
-      cursor: pointer;
+    #micButton {
+      background: #34445e;
+      min-width: 48px;
+      font-size: 20px;
     }
 
-    button:disabled {
-      opacity: 0.5;
+    #micButton.listening {
+      background: #c0394b;
+    }
+
+    #sendButton {
+      min-width: 65px;
     }
 
     footer {
       text-align: center;
-      color: #7e8ba5;
-      font-size: 12px;
       padding: 15px;
+      color: #8192a9;
+      font-size: 12px;
+    }
+
+    @media (max-width: 500px) {
+      main {
+        padding: 12px;
+      }
+
+      header h2 {
+        font-size: 18px;
+      }
+
+      button {
+        padding: 11px;
+      }
+
+      .input-area {
+        gap: 6px;
+        padding: 8px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">DEEP PACE <span class="version">2.0</span></div>
-  <button onclick="newChat()">New Chat</button>
-</header>
+  <header>
+    <h2>DEEP PACE 2.0</h2>
+    <button id="newChat">＋ New Chat</button>
+  </header>
 
-<main>
-  <section class="welcome" id="welcome">
-    <h1>Think Deeper.</h1>
-    <h1>Move Faster.</h1>
-    <p>Your intelligent AI assistant.</p>
-  </section>
+  <main>
 
-  <section id="chat"></section>
+    <section id="welcome">
+      <h1>DEEP PACE 2.0</h1>
+      <p>Think Deeper. Move Faster.</p>
+      <p>Your AI assistant for learning, coding and creativity.</p>
+    </section>
 
-  <div class="composer">
-    <textarea id="prompt" placeholder="Ask DEEP PACE anything..."></textarea>
-    <button id="send" onclick="sendMessage()">Send</button>
-  </div>
-</main>
+    <section id="chat" aria-live="polite"></section>
 
-<footer>
-  DEEP PACE 2.0 · Your AI workspace
-</footer>
+    <div id="status" role="status">
+      Ready.
+    </div>
 
-<script>
-  const chat = document.getElementById("chat");
-  const promptBox = document.getElementById("prompt");
-  const sendButton = document.getElementById("send");
+    <div class="input-area">
 
-  let messages = [];
-  let busy = false;
+      <textarea
+        id="messageInput"
+        placeholder="Ask DEEP PACE anything..."
+        aria-label="Your message"
+      ></textarea>
 
-  function addMessage(role, content) {
-    const div = document.createElement("div");
-    div.className = "message " + role;
-    div.textContent = content;
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-  }
+      <button
+        id="micButton"
+        title="Voice to text"
+        aria-label="Start voice input"
+      >🎤</button>
 
-  async function sendMessage() {
-    const text = promptBox.value.trim();
+      <button id="sendButton">Send</button>
 
-    if (!text || busy) return;
+    </div>
 
-    document.getElementById("welcome").style.display = "none";
+  </main>
 
-    messages.push({
-      role: "user",
-      content: text
-    });
+  <footer>
+    DEEP PACE 2.0 · Think Deeper. Move Faster.
+  </footer>
 
-    addMessage("user", text);
-    promptBox.value = "";
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+    const micButton = document.getElementById("micButton");
+    const newChatButton = document.getElementById("newChat");
+    const statusBox = document.getElementById("status");
+    const welcome = document.getElementById("welcome");
 
-    busy = true;
-    sendButton.disabled = true;
-    sendButton.textContent = "...";
+    let messages = [];
+    let recognition = null;
+    let isListening = false;
+    let isSending = false;
 
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          messages: messages.slice(-10)
-        })
+    function setStatus(message) {
+      statusBox.textContent = message;
+    }
+
+    function addMessage(role, content) {
+      const message = document.createElement("div");
+
+      message.className = "message " + role;
+      message.textContent = content;
+
+      chat.appendChild(message);
+
+      welcome.style.display = "none";
+
+      message.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    // Voice-to-text support
+    const SpeechRecognition =
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+
+      recognition.lang = "en-IN";
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      recognition.onstart = function() {
+        isListening = true;
+        micButton.classList.add("listening");
+        micButton.textContent = "⏹";
+        setStatus("Listening... Speak now.");
+      };
+
+      recognition.onresult = function(event) {
+        let transcript = "";
+
+        for (
+          let i = event.resultIndex;
+          i < event.results.length;
+          i++
+        ) {
+          transcript += event.results[i][0].transcript;
+        }
+
+        input.value = transcript;
+      };
+
+      recognition.onerror = function(event) {
+        setStatus("Voice error: " + event.error);
+      };
+
+      recognition.onend = function() {
+        isListening = false;
+        micButton.classList.remove("listening");
+        micButton.textContent = "🎤";
+
+        if (input.value.trim()) {
+          setStatus("Voice converted to text. Press Send.");
+        } else {
+          setStatus("Voice input stopped.");
+        }
+      };
+
+      micButton.addEventListener("click", function() {
+        if (isListening) {
+          recognition.stop();
+          return;
+        }
+
+        try {
+          recognition.start();
+        } catch (error) {
+          setStatus("Please wait and try the microphone again.");
+        }
       });
 
-      const data = await response.json();
+    } else {
+      micButton.disabled = true;
+      micButton.title = "Voice recognition is not supported here.";
+      setStatus("Voice input is not supported by this browser.");
+    }
 
-      if (!response.ok) {
-        throw new Error(data.error || "AI request failed.");
+    // Send message to AI
+    async function sendMessage() {
+      const text = input.value.trim();
+
+      if (!text || isSending) return;
+
+      if (isListening && recognition) {
+        recognition.stop();
       }
 
+      isSending = true;
+      sendButton.disabled = true;
+      input.disabled = true;
+
+      addMessage("user", text);
+
       messages.push({
-        role: "assistant",
-        content: data.reply
+        role: "user",
+        content: text
       });
 
-      addMessage("assistant", data.reply);
+      input.value = "";
 
-    } catch (error) {
-      addMessage("assistant", "Connection error: " + error.message);
+      setStatus("DEEP PACE is thinking...");
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            messages: messages.slice(-10)
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "AI request failed.");
+        }
+
+        if (typeof data.reply !== "string") {
+          throw new Error("Invalid response from AI.");
+        }
+
+        addMessage("assistant", data.reply);
+
+        messages.push({
+          role: "assistant",
+          content: data.reply
+        });
+
+        messages = messages.slice(-10);
+
+        setStatus("Ready.");
+
+      } catch (error) {
+        addMessage(
+          "assistant",
+          "Sorry, something went wrong. Please try again."
+        );
+
+        messages.pop();
+
+        setStatus(error.message);
+
+      } finally {
+        isSending = false;
+        sendButton.disabled = false;
+        input.disabled = false;
+        input.focus();
+      }
     }
 
-    busy = false;
-    sendButton.disabled = false;
-    sendButton.textContent = "Send";
-  }
+    sendButton.addEventListener("click", sendMessage);
 
-  function newChat() {
-    messages = [];
-    chat.innerHTML = "";
-    document.getElementById("welcome").style.display = "block";
-    promptBox.value = "";
-  }
+    input.addEventListener("keydown", function(event) {
+      if (
+        event.key === "Enter" &&
+        !event.shiftKey
+      ) {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
 
-  promptBox.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      sendMessage();
-    }
-  });
-</script>
+    // Start a new conversation
+    newChatButton.addEventListener("click", function() {
+      if (isListening && recognition) {
+        recognition.stop();
+      }
+
+      messages = [];
+      chat.innerHTML = "";
+      input.value = "";
+
+      welcome.style.display = "block";
+
+      setStatus("New conversation started.");
+    });
+  </script>
 
 </body>
 </html>
+
