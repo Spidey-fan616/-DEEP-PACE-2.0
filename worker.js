@@ -18,7 +18,62 @@ export default {
       });
     }
 
-    // AI chat
+    // AI IMAGE GENERATION
+    if (
+      url.pathname === "/api/generate-image" &&
+      request.method === "POST"
+    ) {
+      try {
+        if (!env.AI) {
+          return json({ error: "AI binding is not configured." }, 503);
+        }
+
+        const body = await request.json();
+        const prompt = body.prompt;
+
+        if (
+          typeof prompt !== "string" ||
+          prompt.trim().length === 0
+        ) {
+          return json({ error: "Please describe the image." }, 400);
+        }
+
+        if (prompt.length > 2048) {
+          return json({
+            error: "Your description is too long. Keep it under 2048 characters."
+          }, 400);
+        }
+
+        const result = await env.AI.run(
+          "@cf/black-forest-labs/flux-1-schnell",
+          {
+            prompt: prompt.trim(),
+            steps: 4
+          }
+        );
+
+        if (!result || typeof result.image !== "string") {
+          return json({
+            error: "The image model returned no image."
+          }, 502);
+        }
+
+        return json({
+          name: "DEEP PACE 2.0",
+          success: true,
+          image: "data:image/jpeg;base64," + result.image
+        });
+
+      } catch (error) {
+        console.error("IMAGE GENERATION ERROR:", error);
+
+        return json({
+          error: "Image generation failed. Please try again."
+        }, 500);
+      }
+    }
+
+    // AI TEXT CHAT
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
         if (!env.AI) {
@@ -43,7 +98,9 @@ export default {
           !messages.length ||
           messages[messages.length - 1].role !== "user"
         ) {
-          return json({ error: "Please send a valid message." }, 400);
+          return json({
+            error: "Please send a valid message."
+          }, 400);
         }
 
         const result = await env.AI.run(
@@ -86,7 +143,10 @@ Never invent facts or sources.
 
       } catch (error) {
         console.error("AI ERROR:", error);
-        return json({ error: "AI request failed." }, 500);
+
+        return json({
+          error: "AI request failed."
+        }, 500);
       }
     }
 
