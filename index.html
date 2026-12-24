@@ -2,433 +2,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>DEEP PACE 2.0</title>
 
-  <title>DEEP PACE 2.0</title>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+header {
+  background: #172338;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #34445e;
+}
 
-    header {
-      padding: 18px;
-      background: #172338;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #30415b;
-    }
+header h2 {
+  margin: 0;
+  color: #69c5ff;
+}
 
-    header h2 {
-      margin: 0;
-      color: #69c5ff;
-    }
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
 
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 12px 16px;
-      cursor: pointer;
-      font-size: 15px;
-      color: white;
-      background: #287bc0;
-    }
+#newChat {
+  background: #34445e;
+}
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+main {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+  flex: 1;
+}
 
-    #newChat {
-      background: #34445e;
-    }
+#welcome {
+  text-align: center;
+  margin: 45px 0 30px;
+}
 
-    main {
-      width: 100%;
-      max-width: 850px;
-      margin: auto;
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+#welcome h1 {
+  color: #69c5ff;
+  font-size: 34px;
+}
 
-    #welcome {
-      text-align: center;
-      margin: 45px 0 25px;
-    }
+#welcome p {
+  color: #aabbd0;
+}
 
-    #welcome h1 {
-      color: #69c5ff;
-      font-size: 34px;
-    }
+#chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+}
 
-    #welcome p {
-      color: #aabbd0;
-    }
+.message {
+  padding: 14px;
+  border-radius: 12px;
+  max-width: 90%;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
-    #chat {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 20px;
-    }
+.user {
+  background: #245d91;
+  align-self: flex-end;
+}
 
-    .message {
-      padding: 14px;
-      border-radius: 13px;
-      max-width: 90%;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
+.assistant {
+  background: #24334a;
+  align-self: flex-start;
+}
 
-    .user {
-      background: #245d91;
-      align-self: flex-end;
-    }
+#status {
+  color: #9eb6cf;
+  font-size: 13px;
+  min-height: 25px;
+  padding: 5px;
+}
 
-    .assistant {
-      background: #24334a;
-      align-self: flex-start;
-    }
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #172338;
+  border: 1px solid #40516c;
+  border-radius: 14px;
+  position: sticky;
+  bottom: 0;
+}
 
-    #status {
-      min-height: 24px;
-      color: #9eb6cf;
-      font-size: 13px;
-      padding: 8px 2px;
-    }
+textarea {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  resize: none;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #435675;
+  background: #0d1727;
+  color: white;
+  font-size: 16px;
+}
 
-    .input-area {
-      display: flex;
-      gap: 8px;
-      padding: 12px;
-      background: #172338;
-      border: 1px solid #30415b;
-      border-radius: 14px;
-      position: sticky;
-      bottom: 0;
-    }
+#micButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 50px;
+  flex-shrink: 0;
+  background: #e04b5a;
+  font-size: 25px;
+}
 
-    textarea {
-      flex: 1;
-      resize: none;
-      min-width: 0;
-      height: 48px;
-      padding: 13px;
-      border-radius: 9px;
-      border: 1px solid #435675;
-      background: #0d1727;
-      color: white;
-      font-size: 16px;
-      outline: none;
-    }
+#micButton.listening {
+  background: #a51f35;
+}
 
-    #micButton {
-      background: #34445e;
-      min-width: 48px;
-      font-size: 20px;
-    }
+#sendButton {
+  height: 50px;
+  flex-shrink: 0;
+  background: #287bc0;
+}
 
-    #micButton.listening {
-      background: #c0394b;
-    }
+#status {
+  overflow-wrap: anywhere;
+}
 
-    #sendButton {
-      min-width: 65px;
-    }
+footer {
+  text-align: center;
+  color: #8192a9;
+  padding: 15px;
+  font-size: 12px;
+}
 
-    footer {
-      text-align: center;
-      padding: 15px;
-      color: #8192a9;
-      font-size: 12px;
-    }
+@media(max-width: 430px) {
+  main {
+    padding: 10px;
+  }
 
-    @media (max-width: 500px) {
-      main {
-        padding: 12px;
-      }
+  .input-area {
+    gap: 5px;
+    padding: 7px;
+  }
 
-      header h2 {
-        font-size: 18px;
-      }
+  #micButton {
+    width: 46px;
+  }
 
-      button {
-        padding: 11px;
-      }
+  #sendButton {
+    padding: 10px;
+  }
 
-      .input-area {
-        gap: 6px;
-        padding: 8px;
-      }
-    }
-  </style>
+  header h2 {
+    font-size: 17px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h2>DEEP PACE 2.0</h2>
-    <button id="newChat">＋ New Chat</button>
-  </header>
+<header>
+  <h2>DEEP PACE 2.0</h2>
+  <button id="newChat">＋ New Chat</button>
+</header>
 
-  <main>
+<main>
 
-    <section id="welcome">
-      <h1>DEEP PACE 2.0</h1>
-      <p>Think Deeper. Move Faster.</p>
-      <p>Your AI assistant for learning, coding and creativity.</p>
-    </section>
+<section id="welcome">
+  <h1>DEEP PACE 2.0</h1>
+  <p>Think Deeper. Move Faster.</p>
+  <p>Your personal AI assistant.</p>
+</section>
 
-    <section id="chat" aria-live="polite"></section>
+<section id="chat" aria-live="polite"></section>
 
-    <div id="status" role="status">
-      Ready.
-    </div>
+<div id="status">Ready.</div>
 
-    <div class="input-area">
+<div class="input-area">
 
-      <textarea
-        id="messageInput"
-        placeholder="Ask DEEP PACE anything..."
-        aria-label="Your message"
-      ></textarea>
+  <textarea
+    id="messageInput"
+    placeholder="Ask DEEP PACE anything..."
+    aria-label="Message"
+  ></textarea>
 
-      <button
-        id="micButton"
-        title="Voice to text"
-        aria-label="Start voice input"
-      >🎤</button>
+  <button
+    id="micButton"
+    type="button"
+    aria-label="Voice input"
+    title="Voice to text"
+  >🎤</button>
 
-      <button id="sendButton">Send</button>
+  <button
+    id="sendButton"
+    type="button"
+  >Send</button>
 
-    </div>
+</div>
 
-  </main>
+</main>
 
-  <footer>
-    DEEP PACE 2.0 · Think Deeper. Move Faster.
-  </footer>
+<footer>
+DEEP PACE 2.0 | Think Deeper. Move Faster.
+</footer>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("messageInput");
-    const sendButton = document.getElementById("sendButton");
-    const micButton = document.getElementById("micButton");
-    const newChatButton = document.getElementById("newChat");
-    const statusBox = document.getElementById("status");
-    const welcome = document.getElementById("welcome");
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const micButton = document.getElementById("micButton");
+const newChatButton = document.getElementById("newChat");
+const statusBox = document.getElementById("status");
+const welcome = document.getElementById("welcome");
 
-    let messages = [];
-    let recognition = null;
-    let isListening = false;
-    let isSending = false;
+let messages = [];
+let recognition = null;
+let listening = false;
+let sending = false;
 
-    function setStatus(message) {
-      statusBox.textContent = message;
+function setStatus(text) {
+  statusBox.textContent = text;
+}
+
+function addMessage(role, content) {
+  const div = document.createElement("div");
+  div.className = "message " + role;
+  div.textContent = content;
+  chat.appendChild(div);
+  welcome.style.display = "none";
+  div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// Voice recognition
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    listening = true;
+    micButton.classList.add("listening");
+    micButton.textContent = "⏹";
+    setStatus("Listening... Speak now.");
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
     }
 
-    function addMessage(role, content) {
-      const message = document.createElement("div");
+    input.value = transcript;
+  };
 
-      message.className = "message " + role;
-      message.textContent = content;
+  recognition.onerror = (event) => {
+    setStatus("Microphone error: " + event.error);
+  };
 
-      chat.appendChild(message);
+  recognition.onend = () => {
+    listening = false;
+    micButton.classList.remove("listening");
+    micButton.textContent = "🎤";
+    setStatus(input.value.trim()
+      ? "Speech converted. Press Send."
+      : "Voice input stopped.");
+  };
 
-      welcome.style.display = "none";
-
-      message.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-    }
-
-    // Voice-to-text support
-    const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
-
-    if (SpeechRecognition) {
-      recognition = new SpeechRecognition();
-
-      recognition.lang = "en-IN";
-      recognition.continuous = false;
-      recognition.interimResults = true;
-
-      recognition.onstart = function() {
-        isListening = true;
-        micButton.classList.add("listening");
-        micButton.textContent = "⏹";
-        setStatus("Listening... Speak now.");
-      };
-
-      recognition.onresult = function(event) {
-        let transcript = "";
-
-        for (
-          let i = event.resultIndex;
-          i < event.results.length;
-          i++
-        ) {
-          transcript += event.results[i][0].transcript;
-        }
-
-        input.value = transcript;
-      };
-
-      recognition.onerror = function(event) {
-        setStatus("Voice error: " + event.error);
-      };
-
-      recognition.onend = function() {
-        isListening = false;
-        micButton.classList.remove("listening");
-        micButton.textContent = "🎤";
-
-        if (input.value.trim()) {
-          setStatus("Voice converted to text. Press Send.");
-        } else {
-          setStatus("Voice input stopped.");
-        }
-      };
-
-      micButton.addEventListener("click", function() {
-        if (isListening) {
-          recognition.stop();
-          return;
-        }
-
-        try {
-          recognition.start();
-        } catch (error) {
-          setStatus("Please wait and try the microphone again.");
-        }
-      });
-
+  micButton.addEventListener("click", () => {
+    if (listening) {
+      recognition.stop();
     } else {
-      micButton.disabled = true;
-      micButton.title = "Voice recognition is not supported here.";
-      setStatus("Voice input is not supported by this browser.");
-    }
-
-    // Send message to AI
-    async function sendMessage() {
-      const text = input.value.trim();
-
-      if (!text || isSending) return;
-
-      if (isListening && recognition) {
-        recognition.stop();
-      }
-
-      isSending = true;
-      sendButton.disabled = true;
-      input.disabled = true;
-
-      addMessage("user", text);
-
-      messages.push({
-        role: "user",
-        content: text
-      });
-
-      input.value = "";
-
-      setStatus("DEEP PACE is thinking...");
-
       try {
-        const response = await fetch("/api/chat", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            messages: messages.slice(-10)
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "AI request failed.");
-        }
-
-        if (typeof data.reply !== "string") {
-          throw new Error("Invalid response from AI.");
-        }
-
-        addMessage("assistant", data.reply);
-
-        messages.push({
-          role: "assistant",
-          content: data.reply
-        });
-
-        messages = messages.slice(-10);
-
-        setStatus("Ready.");
-
+        recognition.start();
       } catch (error) {
-        addMessage(
-          "assistant",
-          "Sorry, something went wrong. Please try again."
-        );
-
-        messages.pop();
-
-        setStatus(error.message);
-
-      } finally {
-        isSending = false;
-        sendButton.disabled = false;
-        input.disabled = false;
-        input.focus();
+        setStatus("Please wait and try again.");
       }
     }
+  });
 
-    sendButton.addEventListener("click", sendMessage);
+} else {
+  setStatus("Microphone button is visible, but this browser does not support speech recognition.");
+  micButton.addEventListener("click", () => {
+    setStatus("Speech recognition is unavailable in this browser. Try browser dictation instead.");
+  });
+}
 
-    input.addEventListener("keydown", function(event) {
-      if (
-        event.key === "Enter" &&
-        !event.shiftKey
-      ) {
-        event.preventDefault();
-        sendMessage();
-      }
+// AI chat
+async function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text || sending) return;
+
+  if (listening && recognition) recognition.stop();
+
+  sending = true;
+  sendButton.disabled = true;
+
+  addMessage("user", text);
+  messages.push({ role: "user", content: text });
+  input.value = "";
+
+  setStatus("DEEP PACE is thinking...");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: messages.slice(-10) })
     });
 
-    // Start a new conversation
-    newChatButton.addEventListener("click", function() {
-      if (isListening && recognition) {
-        recognition.stop();
-      }
+    const data = await response.json();
 
-      messages = [];
-      chat.innerHTML = "";
-      input.value = "";
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed.");
+    }
 
-      welcome.style.display = "block";
+    if (typeof data.reply !== "string") {
+      throw new Error("Invalid AI response.");
+    }
 
-      setStatus("New conversation started.");
-    });
-  </script>
+    addMessage("assistant", data.reply);
+    messages.push({ role: "assistant", content: data.reply });
+    messages = messages.slice(-10);
+
+    setStatus("Ready.");
+
+  } catch (error) {
+    messages.pop();
+    addMessage("assistant", "Sorry, something went wrong. Please try again.");
+    setStatus(error.message);
+
+  } finally {
+    sending = false;
+    sendButton.disabled = false;
+  }
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+// New chat
+newChatButton.addEventListener("click", () => {
+  if (listening && recognition) recognition.stop();
+
+  messages = [];
+  chat.innerHTML = "";
+  input.value = "";
+  welcome.style.display = "block";
+  setStatus("New conversation started.");
+});
+</script>
 
 </body>
 </html>
