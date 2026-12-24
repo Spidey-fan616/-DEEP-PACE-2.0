@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101525">
+  <title>DEEP PACE 2.0</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101525;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 18px 22px;
+      border-bottom: 1px solid #29334a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .version {
+      color: #55d6be;
+      font-size: 12px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 25px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto 0 35px;
+    }
+
+    .welcome h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #aab5cc;
+    }
+
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 20px;
+    }
+
+    .message {
+      padding: 14px 17px;
+      margin: 12px 0;
+      border-radius: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .user {
+      background: #263b62;
+      margin-left: 35px;
+    }
+
+    .assistant {
+      background: #202b40;
+      margin-right: 35px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 10px;
+      background: #202b40;
+      padding: 10px;
+      border-radius: 15px;
+    }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      resize: none;
+      outline: none;
+      font-size: 16px;
+      min-height: 45px;
+      padding: 12px;
+    }
+
+    button {
+      background: #55d6be;
+      color: #101525;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+    }
+
+    footer {
+      text-align: center;
+      color: #7e8ba5;
+      font-size: 12px;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DEEP PACE <span class="version">2.0</span></div>
+  <button onclick="newChat()">New Chat</button>
+</header>
+
+<main>
+  <section class="welcome" id="welcome">
+    <h1>Think Deeper.</h1>
+    <h1>Move Faster.</h1>
+    <p>Your intelligent AI assistant.</p>
+  </section>
+
+  <section id="chat"></section>
+
+  <div class="composer">
+    <textarea id="prompt" placeholder="Ask DEEP PACE anything..."></textarea>
+    <button id="send" onclick="sendMessage()">Send</button>
+  </div>
+</main>
+
+<footer>
+  DEEP PACE 2.0 · Your AI workspace
+</footer>
+
+<script>
+  const chat = document.getElementById("chat");
+  const promptBox = document.getElementById("prompt");
+  const sendButton = document.getElementById("send");
+
+  let messages = [];
+  let busy = false;
+
+  function addMessage(role, content) {
+    const div = document.createElement("div");
+    div.className = "message " + role;
+    div.textContent = content;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const text = promptBox.value.trim();
+
+    if (!text || busy) return;
+
+    document.getElementById("welcome").style.display = "none";
+
+    messages.push({
+      role: "user",
+      content: text
+    });
+
+    addMessage("user", text);
+    promptBox.value = "";
+
+    busy = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "...";
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: messages.slice(-10)
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "AI request failed.");
+      }
+
+      messages.push({
+        role: "assistant",
+        content: data.reply
+      });
+
+      addMessage("assistant", data.reply);
+
+    } catch (error) {
+      addMessage("assistant", "Connection error: " + error.message);
+    }
+
+    busy = false;
+    sendButton.disabled = false;
+    sendButton.textContent = "Send";
+  }
+
+  function newChat() {
+    messages = [];
+    chat.innerHTML = "";
+    document.getElementById("welcome").style.display = "block";
+    promptBox.value = "";
+  }
+
+  promptBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+</script>
+
+</body>
+</html>
