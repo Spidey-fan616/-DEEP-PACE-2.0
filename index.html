@@ -4,525 +4,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
 <title>DEEP PACE 2.0</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  min-height: 100vh;
-}
-
-header {
-  padding: 17px;
-  background: #172338;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid #34445e;
-}
-
-header h2 { margin: 0; color: #69c5ff; }
-
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 15px;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
-#newChat { background: #34445e; }
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px;
-  background: #172338;
-  flex-wrap: wrap;
-}
-
-nav button { background: #34445e; }
-nav button.active { background: #287bc0; }
-
-main {
-  width: 100%;
-  max-width: 850px;
-  padding: 18px;
-  margin: auto;
-}
-
-#welcome {
-  text-align: center;
-  margin: 40px 0;
-}
-
-#welcome h1 {
-  color: #69c5ff;
-  font-size: 34px;
-}
-
-#welcome p { color: #aabbd0; }
-
-.panel {
-  background: #172338;
-  border: 1px solid #34445e;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 18px;
-}
-
-.panel h2 { margin-top: 0; }
-
-textarea {
-  width: 100%;
-  min-height: 90px;
-  padding: 13px;
-  background: #0d1727;
-  color: white;
-  border: 1px solid #435675;
-  border-radius: 9px;
-  font-size: 16px;
-  resize: vertical;
-}
-
-.primary { background: #287bc0; }
-.secondary { background: #34445e; }
-.danger { background: #d64b5b; }
-
-#chat {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  margin-bottom: 18px;
-}
-
-.message {
-  padding: 14px;
-  border-radius: 12px;
-  max-width: 90%;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  background: #245d91;
-  align-self: flex-end;
-}
-
-.assistant {
-  background: #24334a;
-  align-self: flex-start;
-}
-
-.input-area {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-
-.input-area textarea {
-  flex: 1;
-  min-width: 0;
-  min-height: 50px;
-  height: 50px;
-}
-
-#micButton {
-  background: #d64b5b;
-  width: 50px;
-  height: 50px;
-  flex-shrink: 0;
-  font-size: 22px;
-}
-
-#micButton.listening { background: #9d1e35; }
-
-#sendButton {
-  background: #287bc0;
-  height: 50px;
-}
-
-#imageResult {
-  display: none;
-  margin-top: 18px;
-}
-
-#generatedImage {
-  width: 100%;
-  display: block;
-  border-radius: 12px;
-  border: 1px solid #435675;
-}
-
-#imageStatus, #status {
-  color: #aabbd0;
-  font-size: 14px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #8192a9;
-  font-size: 12px;
-}
-
-@media(max-width: 480px) {
-  main { padding: 12px; }
-  header h2 { font-size: 17px; }
-  .input-area { gap: 5px; }
-  #micButton { width: 44px; }
-  #sendButton { padding: 10px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:16px;background:#111a30;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:21px;margin:0;color:#8bb7ff}
+button,select,input,textarea{font:inherit;border-radius:9px;padding:11px;border:1px solid #344466;background:#17233d;color:white}
+button{cursor:pointer;background:#2856a5;border:0}
+button:hover{background:#3974d4}
+nav{display:flex;gap:8px;padding:12px;flex-wrap:wrap;background:#10182b}
+nav button{flex:1;min-width:100px}
+main{max-width:950px;margin:auto;padding:15px}
+.panel{display:none}
+.panel.active{display:block}
+input,textarea,select{width:100%;margin:7px 0}
+textarea{min-height:100px;resize:vertical}
+.chat-layout{display:grid;grid-template-columns:220px 1fr;gap:12px}
+.history{background:#111a30;padding:10px;border-radius:12px;min-width:0}
+.history button{width:100%;margin:4px 0;text-align:left;overflow:hidden}
+.chatbox{background:#111a30;border-radius:12px;padding:12px;min-height:360px}
+.messages{height:390px;overflow-y:auto;padding:5px}
+.msg{padding:12px;margin:9px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#244477;margin-left:12%}
+.ai{background:#202d46;margin-right:5%}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.controls button{flex:1}
+.output{background:#111a30;padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px;margin-top:10px}
+img.preview{max-width:100%;border-radius:12px;margin-top:12px}
+.small{font-size:12px;color:#aab8d4}
+@media(max-width:650px){.chat-layout{grid-template-columns:1fr}.history{order:2}.messages{height:350px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h2>DEEP PACE 2.0</h2>
-  <button id="newChat">＋ New Chat</button>
+<h1>DEEP PACE 2.0</h1>
+<button id="voiceToggle">Voice: ON</button>
 </header>
 
 <nav>
-  <button id="chatTab" class="active">💬 AI Chat</button>
-  <button id="imageTab">🎨 AI Image Generator</button>
+<button onclick="showTab('chat')">AI Chat</button>
+<button onclick="showTab('image')">Image Generator</button>
+<button onclick="showTab('coding')">Coding Studio</button>
 </nav>
 
 <main>
-
-<section id="welcome">
-  <h1>DEEP PACE 2.0</h1>
-  <p>Think Deeper. Move Faster.</p>
-  <p>Your AI assistant for learning, coding and creativity.</p>
+<section id="chat" class="panel active">
+<h2>AI Chat</h2>
+<div class="chat-layout">
+<aside class="history">
+<button onclick="newChat()">＋ New Chat</button>
+<h3>Chat History</h3>
+<div id="historyList"></div>
+<p class="small">Chats are saved in this browser's storage.</p>
+</aside>
+<div class="chatbox">
+<div class="messages" id="messages"></div>
+<textarea id="chatInput" placeholder="Ask DEEP PACE anything..."></textarea>
+<div class="controls">
+<button onclick="sendMessage()">Send</button>
+<button onclick="startMic()">🎤 Speak</button>
+</div>
+</div>
+</div>
 </section>
 
-<section id="chatPanel">
-
-  <div id="chat" aria-live="polite"></div>
-
-  <div id="status">Ready.</div>
-
-  <div class="input-area">
-    <textarea
-      id="messageInput"
-      placeholder="Ask DEEP PACE anything..."
-      aria-label="Your message"
-    ></textarea>
-
-    <button id="micButton" type="button" title="Voice to text">🎤</button>
-
-    <button id="sendButton" type="button">Send</button>
-  </div>
-
+<section id="image" class="panel">
+<h2>AI Image Generator</h2>
+<textarea id="imagePrompt" placeholder="Describe the image you want..."></textarea>
+<button onclick="generateImage()">Generate Image</button>
+<div id="imageOutput" class="output">Your generated image will appear here.</div>
 </section>
 
-<section id="imagePanel" class="panel" hidden>
-
-  <h2>🎨 AI Image Generator</h2>
-
-  <p>Describe the image you want DEEP PACE to create.</p>
-
-  <textarea
-    id="imagePrompt"
-    maxlength="2048"
-    placeholder="Example: A futuristic city on Mars, cinematic lighting, highly detailed..."
-  ></textarea>
-
-  <br><br>
-
-  <button id="generateButton" class="primary">
-    ✨ Generate Image
-  </button>
-
-  <div id="imageStatus" role="status">
-    Ready to create.
-  </div>
-
-  <div id="imageResult">
-    <img id="generatedImage" alt="AI generated image">
-
-    <br><br>
-
-    <a id="downloadLink" download="deep-pace-generated-image.jpg">
-      <button class="secondary" type="button">
-        ⬇ Download Image
-      </button>
-    </a>
-  </div>
-
+<section id="coding" class="panel">
+<h2>Coding Studio</h2>
+<select id="codeMode">
+<option value="generate">Code Generator</option>
+<option value="explain">Code Explainer</option>
+<option value="debug">Code Debugger</option>
+<option value="convert">Code Converter</option>
+<option value="learn">Learn Coding</option>
+</select>
+<select id="language">
+<option>HTML</option><option>CSS</option><option>JavaScript</option>
+<option>Python</option><option>Java</option><option>C++</option>
+</select>
+<select id="targetLanguage">
+<option>Python</option><option>JavaScript</option><option>HTML</option>
+<option>CSS</option><option>Java</option><option>C++</option>
+</select>
+<textarea id="codePrompt" placeholder="What do you want to build, understand or learn?"></textarea>
+<textarea id="codeInput" placeholder="Paste your existing code here if needed..."></textarea>
+<button onclick="runCode()">Run Coding Tool</button>
+<div id="codeOutput" class="output">Your result will appear here.</div>
+<button onclick="copyCode()">Copy Result</button>
 </section>
-
 </main>
 
-<footer>
-  DEEP PACE 2.0 · Think Deeper. Move Faster.
-</footer>
-
 <script>
-const chat = document.getElementById("chat");
-const input = document.getElementById("messageInput");
-const sendButton = document.getElementById("sendButton");
-const micButton = document.getElementById("micButton");
-const newChatButton = document.getElementById("newChat");
-const statusBox = document.getElementById("status");
+const STORAGE_KEY="deepPaceConversations";
+let conversations=[];
+let currentId=null;
+let voiceOn=true;
+let recognition=null;
 
-const chatPanel = document.getElementById("chatPanel");
-const imagePanel = document.getElementById("imagePanel");
-const chatTab = document.getElementById("chatTab");
-const imageTab = document.getElementById("imageTab");
-
-const imagePrompt = document.getElementById("imagePrompt");
-const generateButton = document.getElementById("generateButton");
-const imageStatus = document.getElementById("imageStatus");
-const imageResult = document.getElementById("imageResult");
-const generatedImage = document.getElementById("generatedImage");
-const downloadLink = document.getElementById("downloadLink");
-
-let messages = [];
-let recognition = null;
-let listening = false;
-let sending = false;
-let generating = false;
-let imageObjectUrl = null;
-
-// Switch between chat and image generator
-function showPanel(panel) {
-  const showChat = panel === "chat";
-
-  chatPanel.hidden = !showChat;
-  imagePanel.hidden = showChat;
-
-  chatTab.classList.toggle("active", showChat);
-  imageTab.classList.toggle("active", !showChat);
+function makeId(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
 
-chatTab.addEventListener("click", () => showPanel("chat"));
-imageTab.addEventListener("click", () => showPanel("image"));
-
-function addMessage(role, content) {
-  const div = document.createElement("div");
-  div.className = "message " + role;
-  div.textContent = content;
-  chat.appendChild(div);
-  div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function loadStorage(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  conversations=saved?JSON.parse(saved):[];
+  if(!Array.isArray(conversations))conversations=[];
+ }catch(e){conversations=[]}
+ if(!conversations.length)newChat();
+ else{
+  currentId=conversations[0].id;
+  renderHistory();
+  renderMessages();
+ }
 }
 
-// Voice input
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+function saveStorage(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(conversations));
+ }catch(e){
+  alert("Storage is full or unavailable. Some chat history may not be saved.");
+ }
+}
 
-if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.lang = "en-IN";
-  recognition.continuous = false;
-  recognition.interimResults = true;
+function currentChat(){
+ return conversations.find(c=>c.id===currentId);
+}
 
-  recognition.onstart = () => {
-    listening = true;
-    micButton.classList.add("listening");
-    micButton.textContent = "⏹";
-    statusBox.textContent = "Listening...";
-  };
+function newChat(){
+ const chat={id:makeId(),title:"New Chat",createdAt:Date.now(),messages:[]};
+ conversations.unshift(chat);
+ currentId=chat.id;
+ saveStorage();
+ renderHistory();
+ renderMessages();
+}
 
-  recognition.onresult = (event) => {
-    let transcript = "";
+function selectChat(id){
+ currentId=id;
+ renderHistory();
+ renderMessages();
+}
 
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      transcript += event.results[i][0].transcript;
-    }
+function deleteChat(id){
+ if(!confirm("Delete this conversation?"))return;
+ conversations=conversations.filter(c=>c.id!==id);
+ if(!conversations.length){
+  newChat();
+  return;
+ }
+ currentId=conversations[0].id;
+ saveStorage();
+ renderHistory();
+ renderMessages();
+}
 
-    input.value = transcript;
-  };
+function renderHistory(){
+ const list=document.getElementById("historyList");
+ list.textContent="";
+ conversations.forEach(c=>{
+  const wrap=document.createElement("div");
+  const select=document.createElement("button");
+  select.textContent=(c.id===currentId?"● ":"")+c.title;
+  select.onclick=()=>selectChat(c.id);
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.style.background="#743b49";
+  del.onclick=()=>deleteChat(c.id);
+  wrap.append(select,del);
+  list.append(wrap);
+ });
+}
 
-  recognition.onerror = (event) => {
-    statusBox.textContent = "Voice error: " + event.error;
-  };
+function renderMessages(){
+ const area=document.getElementById("messages");
+ area.textContent="";
+ const chat=currentChat();
+ if(!chat)return;
+ if(!chat.messages.length){
+  const welcome=document.createElement("div");
+  welcome.className="msg ai";
+  welcome.textContent="Hello! I am DEEP PACE 2.0. How can I help you today?";
+  area.append(welcome);
+ }
+ chat.messages.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="msg "+(m.role==="user"?"user":"ai");
+  div.textContent=m.content;
+  area.append(div);
+ });
+ area.scrollTop=area.scrollHeight;
+}
 
-  recognition.onend = () => {
-    listening = false;
-    micButton.classList.remove("listening");
-    micButton.textContent = "🎤";
-    statusBox.textContent = input.value.trim()
-      ? "Speech converted. Press Send."
-      : "Voice input stopped.";
-  };
+function addMessage(role,content){
+ const chat=currentChat();
+ if(!chat)return;
+ chat.messages.push({role,content});
+ if(role==="user"&&chat.title==="New Chat"){
+  chat.title=content.slice(0,32)+(content.length>32?"...":"");
+ }
+ chat.updatedAt=Date.now();
+ saveStorage();
+ renderHistory();
+ renderMessages();
+}
 
-  micButton.addEventListener("click", () => {
-    if (listening) {
-      recognition.stop();
-    } else {
-      try {
-        recognition.start();
-      } catch (error) {
-        statusBox.textContent = "Please wait and try again.";
-      }
-    }
+async function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const prompt=input.value.trim();
+ if(!prompt)return;
+ input.value="";
+ addMessage("user",prompt);
+ const chat=currentChat();
+ const messages=chat.messages.slice(-10).map(m=>({
+  role:m.role,content:m.content
+ }));
+ const area=document.getElementById("messages");
+ const loading=document.createElement("div");
+ loading.className="msg ai";
+ loading.textContent="DEEP PACE is thinking...";
+ area.append(loading);
+ area.scrollTop=area.scrollHeight;
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages})
   });
+  const data=await response.json();
+  if(!response.ok||!data.reply)throw new Error(data.error||"Chat request failed");
+  addMessage("assistant",data.reply);
+  speak(data.reply);
+ }catch(error){
+  addMessage("assistant","Sorry, something went wrong: "+error.message);
+ }
+}
 
-} else {
-  micButton.addEventListener("click", () => {
-    statusBox.textContent =
-      "Speech recognition is not supported by this browser.";
+function showTab(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function speak(text){
+ if(!voiceOn||!("speechSynthesis" in window))return;
+ window.speechSynthesis.cancel();
+ const clean=text.replace(/```[\s\S]*?```/g,"Code block omitted from speech.");
+ const utterance=new SpeechSynthesisUtterance(clean.slice(0,4000));
+ utterance.lang="en-IN";
+ window.speechSynthesis.speak(utterance);
+}
+
+document.getElementById("voiceToggle").onclick=()=>{
+ voiceOn=!voiceOn;
+ document.getElementById("voiceToggle").textContent="Voice: "+(voiceOn?"ON":"OFF");
+ if(!voiceOn&&"speechSynthesis" in window)window.speechSynthesis.cancel();
+};
+
+function startMic(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert("Speech recognition is not supported in this browser. Try Safari or Chrome with microphone permission.");
+  return;
+ }
+ recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.interimResults=false;
+ recognition.onresult=e=>{
+  document.getElementById("chatInput").value+=e.results[0][0].transcript;
+ };
+ recognition.onerror=()=>alert("Microphone error. Check browser permission.");
+ recognition.start();
+}
+
+async function generateImage(){
+ const prompt=document.getElementById("imagePrompt").value.trim();
+ if(!prompt)return alert("Please enter an image description.");
+ const output=document.getElementById("imageOutput");
+ output.textContent="Generating image...";
+ try{
+  const response=await fetch("/api/generate-image",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt})
   });
+  const data=await response.json();
+  if(!response.ok||!data.image)throw new Error(data.error||"Image generation failed");
+  output.textContent="";
+  const img=document.createElement("img");
+  img.className="preview";
+  img.src=data.image;
+  img.alt=prompt;
+  output.append(img);
+  const link=document.createElement("a");
+  link.href=data.image;
+  link.download="deep-pace-image.png";
+  link.textContent="Download Image";
+  link.style.display="block";
+  link.style.marginTop="12px";
+  output.append(link);
+ }catch(e){output.textContent="Error: "+e.message}
 }
 
-// AI chat
-async function sendMessage() {
-  const text = input.value.trim();
-
-  if (!text || sending) return;
-
-  if (listening && recognition) recognition.stop();
-
-  sending = true;
-  sendButton.disabled = true;
-
-  addMessage("user", text);
-  messages.push({ role: "user", content: text });
-  input.value = "";
-
-  statusBox.textContent = "DEEP PACE is thinking...";
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: messages.slice(-10) })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "AI request failed.");
-    }
-
-    if (typeof data.reply !== "string") {
-      throw new Error("Invalid AI response.");
-    }
-
-    addMessage("assistant", data.reply);
-    messages.push({ role: "assistant", content: data.reply });
-    messages = messages.slice(-10);
-
-    statusBox.textContent = "Ready.";
-
-  } catch (error) {
-    messages.pop();
-    addMessage("assistant", "Sorry, something went wrong.");
-    statusBox.textContent = error.message;
-
-  } finally {
-    sending = false;
-    sendButton.disabled = false;
-  }
+async function runCode(){
+ const mode=document.getElementById("codeMode").value;
+ const language=document.getElementById("language").value;
+ const targetLanguage=document.getElementById("targetLanguage").value;
+ const prompt=document.getElementById("codePrompt").value.trim();
+ const code=document.getElementById("codeInput").value;
+ const output=document.getElementById("codeOutput");
+ if(!prompt&&!code)return alert("Enter a prompt or some code.");
+ output.textContent="Working...";
+ try{
+  const response=await fetch("/api/code",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({mode,language,targetLanguage,prompt,code})
+  });
+  const data=await response.json();
+  if(!response.ok||!data.result)throw new Error(data.error||"Coding request failed");
+  output.textContent=data.result;
+ }catch(e){output.textContent="Error: "+e.message}
 }
 
-sendButton.addEventListener("click", sendMessage);
+function copyCode(){
+ const text=document.getElementById("codeOutput").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>alert("Could not copy."));
+ }else alert("Copy is not available in this browser.");
+}
 
-input.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-});
-
-// AI image generation
-generateButton.addEventListener("click", async () => {
-  const prompt = imagePrompt.value.trim();
-
-  if (!prompt) {
-    imageStatus.textContent = "Please describe the image first.";
-    return;
-  }
-
-  if (generating) return;
-
-  generating = true;
-  generateButton.disabled = true;
-  generateButton.textContent = "Generating...";
-  imageStatus.textContent = "Creating your image. Please wait...";
-  imageResult.style.display = "none";
-
-  try {
-    const response = await fetch("/api/generate-image", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ prompt })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Image generation failed.");
-    }
-
-    if (
-      !data.success ||
-      typeof data.image !== "string" ||
-      !data.image.startsWith("data:image/")
-    ) {
-      throw new Error("The server returned an invalid image.");
-    }
-
-    if (imageObjectUrl) {
-      URL.revokeObjectURL(imageObjectUrl);
-      imageObjectUrl = null;
-    }
-
-    generatedImage.src = data.image;
-
-    const blob = await (await fetch(data.image)).blob();
-    imageObjectUrl = URL.createObjectURL(blob);
-    downloadLink.href = imageObjectUrl;
-
-    imageResult.style.display = "block";
-    imageStatus.textContent = "Your image is ready!";
-
-  } catch (error) {
-    imageStatus.textContent = error.message;
-  } finally {
-    generating = false;
-    generateButton.disabled = false;
-    generateButton.textContent = "✨ Generate Image";
-  }
-});
-
-// New chat
-newChatButton.addEventListener("click", () => {
-  if (listening && recognition) recognition.stop();
-
-  messages = [];
-  chat.innerHTML = "";
-  input.value = "";
-  statusBox.textContent = "New conversation started.";
-  showPanel("chat");
-});
-
-// Clean up temporary image URL when leaving the page
-window.addEventListener("beforeunload", () => {
-  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
-});
+loadStorage();
 </script>
-
 </body>
 </html>
+
+
